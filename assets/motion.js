@@ -152,6 +152,69 @@
     }
   });
 
+
+  // Perceived 3D: desktop-only card tilt, pointer lighting and independent hero parallax.
+  // GSAP quickTo provides eased interpolation without a custom animation loop.
+  if (!coarsePointer && !lowPower) {
+    const cards = [...document.querySelectorAll('.work-card')];
+    cards.forEach(card => {
+      gsap.set(card, { transformPerspective: 900, transformStyle: 'preserve-3d', transformOrigin: 'center center' });
+      const rotateXTo = gsap.quickTo(card, 'rotationX', { duration: 0.42, ease: 'power3.out' });
+      const rotateYTo = gsap.quickTo(card, 'rotationY', { duration: 0.42, ease: 'power3.out' });
+      const lightXTo = gsap.quickTo(card, '--pointer-x', { duration: 0.28, ease: 'power2.out' });
+      const lightYTo = gsap.quickTo(card, '--pointer-y', { duration: 0.28, ease: 'power2.out' });
+      const move = event => {
+        if (event.pointerType && event.pointerType !== 'mouse') return;
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        rotateXTo((0.5 - y) * 7);
+        rotateYTo((x - 0.5) * 8);
+        lightXTo(x * 100 + '%');
+        lightYTo(y * 100 + '%');
+      };
+      const reset = () => {
+        rotateXTo(0); rotateYTo(0);
+        lightXTo('50%'); lightYTo('50%');
+      };
+      listen(card, 'pointermove', move);
+      listen(card, 'pointerleave', reset);
+      listen(card, 'pointercancel', reset);
+      const layers = card.querySelectorAll('.work-image, .work-meta, h3, p, .work-link');
+      layers.forEach((layer, index) => gsap.set(layer, { z: index === 0 ? 18 : 12 }));
+      gsap.fromTo(card,
+        { rotationX: 4, y: 24, scale: 0.985, autoAlpha: 0 },
+        { rotationX: 0, y: 0, scale: 1, autoAlpha: 1, duration: 0.85,
+          ease: 'power3.out', clearProps: 'opacity,visibility',
+          scrollTrigger: { trigger: card, start: 'top 88%', once: true } }
+      );
+    });
+
+    const hero = document.querySelector('.hero');
+    if (hero) {
+      [
+        { selector: '.hello', strength: 4 },
+        { selector: '.hero h1', strength: 7 },
+        { selector: '.hero-sub', strength: 10 },
+        { selector: '.hero-cta', strength: 13 }
+      ].forEach(({ selector, strength }) => {
+        const element = hero.querySelector(selector);
+        if (!element) return;
+        const xTo = gsap.quickTo(element, 'x', { duration: 0.8, ease: 'power2.out' });
+        const yTo = gsap.quickTo(element, 'y', { duration: 0.8, ease: 'power2.out' });
+        const move = event => {
+          const rect = hero.getBoundingClientRect();
+          if (event.clientY < rect.top || event.clientY > rect.bottom) return;
+          xTo((event.clientX / window.innerWidth - 0.5) * strength);
+          yTo((event.clientY / window.innerHeight - 0.5) * strength);
+        };
+        const reset = () => { xTo(0); yTo(0); };
+        listen(hero, 'pointermove', move);
+        listen(hero, 'pointerleave', reset);
+      });
+    }
+  }
+
   // Subtle depth on selected existing elements, not on the page layout.
   if (!coarsePointer && !lowPower) {
     const heroInner = document.querySelector('.hero-inner');
