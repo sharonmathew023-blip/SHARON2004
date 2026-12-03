@@ -234,6 +234,54 @@
     });
   }
 
+  // Extra depth for the existing creative, social and poster surfaces.
+  if (!coarsePointer && !lowPower) {
+    document.querySelectorAll('.creative-card, .social-card').forEach(card => {
+      gsap.set(card, { transformPerspective: 1100, transformStyle: 'preserve-3d' });
+      const rx = gsap.quickTo(card, 'rotationX', { duration: 0.48, ease: 'power3.out' });
+      const ry = gsap.quickTo(card, 'rotationY', { duration: 0.48, ease: 'power3.out' });
+      const move = event => {
+        if (event.pointerType && event.pointerType !== 'mouse') return;
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        rx((0.5 - y) * 3.2);
+        ry((x - 0.5) * 4.2);
+        card.style.setProperty('--surface-x', (x * 100) + '%');
+        card.style.setProperty('--surface-y', (y * 100) + '%');
+      };
+      const reset = () => {
+        rx(0); ry(0);
+        card.style.setProperty('--surface-x', '50%');
+        card.style.setProperty('--surface-y', '50%');
+      };
+      listen(card, 'pointermove', move);
+      listen(card, 'pointerleave', reset);
+      listen(card, 'pointercancel', reset);
+    });
+
+    // The poster artwork stays fully contained; only its presentation gains depth.
+    document.querySelectorAll('.kira-slide').forEach(slide => {
+      const img = slide.querySelector('img');
+      if (!img) return;
+      gsap.set(img, { transformPerspective: 900, transformOrigin: '50% 50%' });
+      const xTo = gsap.quickTo(img, 'rotationY', { duration: 0.5, ease: 'power2.out' });
+      const yTo = gsap.quickTo(img, 'rotationX', { duration: 0.5, ease: 'power2.out' });
+      const move = event => {
+        if (event.pointerType && event.pointerType !== 'mouse') return;
+        const rect = slide.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        xTo((x - 0.5) * 3.5);
+        yTo((0.5 - y) * 2.5);
+      };
+      const reset = () => { xTo(0); yTo(0); };
+      listen(slide, 'pointermove', move);
+      listen(slide, 'pointerleave', reset);
+      listen(slide, 'pointercancel', reset);
+    });
+  }
+
   // Magnetic movement only on fine-pointer desktop devices.
   if (!coarsePointer && !lowPower) {
     document.querySelectorAll('.hero-cta .btn, .contact-row .btn').forEach(button => {
