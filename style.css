@@ -155,9 +155,12 @@ footer{max-width:1280px;margin:0 auto;border-top:1px solid var(--line);padding:2
 @media(max-width:640px){.kira-design-grid{grid-template-columns:repeat(2,minmax(0,1fr));height:330px;gap:8px}}
 
 
-/* Compact poster thumbnails: same visual scale as the Instagram tiles */
-.kira-design-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;height:132px;width:100%;margin:14px 0 18px;overflow:hidden;border-radius:12px;}
-.kira-design-grid>a{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;padding:5px;box-sizing:border-box;overflow:hidden;border-radius:9px;background:var(--bg2);border:1px solid var(--line);}
-.kira-design-grid img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;}
-.kira-design-grid a:hover img{filter:brightness(.86);}
-@media(max-width:640px){.kira-design-grid{height:132px;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kira-design-grid>a{padding:4px}}
+
+/* Kira GFX gallery: portrait thumbnails, no stretched card height */
+.creative-card{align-self:start;}
+.kira-design-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin:14px 0 18px;}
+.kira-design-grid a{display:block;min-width:0;overflow:hidden;border-radius:12px;background:var(--bg2);}
+.kira-design-grid img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;}
+@media(max-width:640px){
+  .kira-design-grid{grid-template-columns:1fr 1fr;gap:10px;}
+}
