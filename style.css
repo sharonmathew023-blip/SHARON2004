@@ -163,22 +163,25 @@ footer{max-width:1280px;margin:0 auto;border-top:1px solid var(--line);padding:2
 .kira-slide-arrow:focus-visible,.kira-slide-dots button:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.kira-slide{transition:none}}
 
-/* Subtle glow for interface and social icons */
+/* Restrained icon glow: use each icon's own colour */
 .theme-toggle svg,
 .work-open svg,
 .dialog-close,
-.kira-slide-arrow,
-.social-icon img,
+.kira-slide-arrow {
+  filter: drop-shadow(0 0 2px currentColor);
+}
+.social-icon img {
+  filter: none;
+}
 .social-icon svg {
-  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--lime) 48%, transparent));
+  filter: drop-shadow(0 0 2px #0a66c2);
 }
 .lbtn .li {
-  box-shadow: 0 0 10px color-mix(in srgb, var(--lime) 18%, transparent);
-  text-shadow: 0 0 7px color-mix(in srgb, var(--lime) 55%, transparent);
+  box-shadow: none;
+  text-shadow: none;
 }
-.theme-toggle:hover,
-.work-open:hover,
-.social-card:hover .social-icon,
-.lbtn:hover .li {
-  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--lime) 55%, transparent));
+.theme-toggle:hover svg,
+.work-open:hover svg,
+.social-card:hover .social-icon svg {
+  filter: drop-shadow(0 0 3px currentColor);
 }
