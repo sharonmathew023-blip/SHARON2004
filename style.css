@@ -146,10 +146,10 @@ footer{max-width:1280px;margin:0 auto;border-top:1px solid var(--line);padding:2
 
 
 
-/* @_kira.gfx poster gallery inside Edits & Designs */
-.kira-poster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin:14px 0 18px;}
-.kira-poster-grid>a{display:flex;min-width:0;flex-direction:column;gap:8px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);overflow:hidden;}
-.kira-poster-grid img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;border-radius:7px;background:var(--bg);}
-.kira-poster-grid span{color:var(--lime);font:10px var(--mono);letter-spacing:.08em;line-height:1.4;}
-.kira-poster-grid a:hover{border-color:var(--lime);}
-@media(max-width:640px){.kira-poster-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kira-poster-grid>a{padding:5px;gap:6px}.kira-poster-grid span{font-size:8px;letter-spacing:.04em}}
+
+/* @_kira.gfx gallery: compact image tiles matching the adjacent Instagram grid */
+.kira-design-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;height:330px;overflow:hidden;border-radius:12px;margin:14px 0 18px;}
+.kira-design-grid a{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;overflow:hidden;border-radius:9px;background:var(--bg2);border:1px solid var(--line);}
+.kira-design-grid img{display:block;width:100%;height:100%;object-fit:contain;transition:filter .2s;}
+.kira-design-grid a:hover img{filter:brightness(.86);}
+@media(max-width:640px){.kira-design-grid{grid-template-columns:repeat(2,minmax(0,1fr));height:330px;gap:8px}}
