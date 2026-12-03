@@ -29,7 +29,7 @@ button{font:inherit}
 .hello{color:var(--lime);font-size:clamp(12px,1.7vw,17px);margin-bottom:20px}
 .hero h1{font:900 clamp(66px,13vw,176px)/.88 var(--display);letter-spacing:-.035em;text-transform:uppercase}
 .name-row{display:block;overflow:hidden;animation:rise .95s cubic-bezier(.22,1,.36,1) both}
-.name-fill{color:var(--lime);animation:rise .95s cubic-bezier(.22,1,.36,1) both,nameTint 22s ease-in-out infinite alternate}
+.name-fill{color:var(--lime);animation:rise .95s cubic-bezier(.22,1,.36,1) both}
 .name-outline{color:transparent;-webkit-text-stroke:2px var(--ink);animation:rise .95s cubic-bezier(.22,1,.36,1) .12s both}
 .lime-dot{color:var(--lime);-webkit-text-stroke:0}
 @keyframes rise{from{transform:translateY(110%)}to{transform:translateY(0)}}
