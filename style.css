@@ -162,3 +162,23 @@ footer{max-width:1280px;margin:0 auto;border-top:1px solid var(--line);padding:2
 .kira-slide-dots button.is-active{width:19px;border-radius:8px;background:var(--lime);}
 .kira-slide-arrow:focus-visible,.kira-slide-dots button:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.kira-slide{transition:none}}
+
+/* Subtle glow for interface and social icons */
+.theme-toggle svg,
+.work-open svg,
+.dialog-close,
+.kira-slide-arrow,
+.social-icon img,
+.social-icon svg {
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--lime) 48%, transparent));
+}
+.lbtn .li {
+  box-shadow: 0 0 10px color-mix(in srgb, var(--lime) 18%, transparent);
+  text-shadow: 0 0 7px color-mix(in srgb, var(--lime) 55%, transparent);
+}
+.theme-toggle:hover,
+.work-open:hover,
+.social-card:hover .social-icon,
+.lbtn:hover .li {
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--lime) 55%, transparent));
+}
