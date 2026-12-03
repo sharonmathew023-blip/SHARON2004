@@ -151,8 +151,8 @@ footer{max-width:1280px;margin:0 auto;border-top:1px solid var(--line);padding:2
 /* @_kira.gfx responsive poster slideshow */
 .kira-slideshow{position:relative;width:100%;margin:14px 0 18px;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--bg2);isolation:isolate;}
 .kira-slides{position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;}
-.kira-slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility .35s ease;}
-.kira-slide.is-active{opacity:1;visibility:visible;pointer-events:auto;}
+.kira-slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;visibility:visible;pointer-events:none;transition:opacity .7s cubic-bezier(.22,.61,.36,1);}
+.kira-slide.is-active{opacity:1;z-index:1;pointer-events:auto;}
 .kira-slide img{display:block;width:100%;height:100%;object-fit:contain;}
 .kira-slide-caption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 24px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font:10px var(--mono);letter-spacing:.12em;}
 .kira-slide-arrow{position:absolute;top:50%;z-index:2;transform:translateY(-50%);width:34px;height:34px;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:rgba(8,8,12,.68);color:#fff;font-size:25px;line-height:1;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px);}
