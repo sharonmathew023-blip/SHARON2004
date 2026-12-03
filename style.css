@@ -216,3 +216,45 @@ html.lenis{scroll-behavior:auto!important}
   .motion-enhanced .hero h1 .char{will-change:auto}
   .motion-enhanced .work-image img{will-change:auto;transition:transform .5s}
 }
+
+
+/* Perceived depth layer: restrained 2D perspective, no layout or artwork changes. */
+@media (hover: hover) and (pointer: fine) and (min-width: 701px) {
+  .motion-enhanced .work-card {
+    position: relative; transform-style: preserve-3d; will-change: transform;
+    isolation: isolate; --pointer-x: 50%; --pointer-y: 50%;
+    box-shadow: 0 10px 28px rgba(0,0,0,.12), 0 2px 7px rgba(0,0,0,.08);
+  }
+  .motion-enhanced .work-card::before {
+    content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    border-radius: inherit; opacity: 0;
+    background: radial-gradient(260px circle at var(--pointer-x) var(--pointer-y), rgba(200,245,66,.13), transparent 68%);
+    transition: opacity .28s ease;
+  }
+  .motion-enhanced .work-card::after {
+    content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    border-radius: inherit; border: 1px solid rgba(200,245,66,0);
+    transition: border-color .3s ease;
+  }
+  .motion-enhanced .work-card:hover { box-shadow: 0 22px 42px rgba(0,0,0,.2), 0 7px 16px rgba(0,0,0,.12); }
+  .motion-enhanced .work-card:hover::before { opacity: 1; }
+  .motion-enhanced .work-card:hover::after { border-color: rgba(200,245,66,.16); }
+  .motion-enhanced .work-card > * { position: relative; }
+  .motion-enhanced .work-card .work-image { transform: translateZ(18px); }
+  .motion-enhanced .work-card .work-meta,
+  .motion-enhanced .work-card h3,
+  .motion-enhanced .work-card p,
+  .motion-enhanced .work-card .work-link { transform: translateZ(12px); }
+  .motion-enhanced .section > h2 em {
+    text-shadow: 0 1px 0 rgba(200,245,66,.18), 0 5px 16px rgba(200,245,66,.08);
+  }
+}
+@media (max-width: 700px), (hover: none), (pointer: coarse) {
+  .motion-enhanced .work-card { transform: none !important; }
+  .motion-enhanced .work-card::before, .motion-enhanced .work-card::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-enhanced .work-card { transform: none !important; box-shadow: none; }
+  .motion-enhanced .work-card::before, .motion-enhanced .work-card::after { display: none; }
+  .motion-enhanced .section > h2 em { text-shadow: none; }
+}
