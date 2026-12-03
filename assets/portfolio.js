@@ -25,7 +25,7 @@ document.querySelectorAll('[data-slideshow]').forEach(slideshow=>{
  function start(){
   stop();
   if(!reduced&&!document.hidden&&!slideshow.matches(':hover')&&!slideshow.contains(document.activeElement)){
-   timer=setInterval(()=>show(active+1),3000);
+   timer=setInterval(()=>show(active+1),5000);
   }
  }
  dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);start()}));
