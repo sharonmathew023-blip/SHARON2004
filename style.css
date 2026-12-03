@@ -337,3 +337,77 @@ html.lenis{scroll-behavior:auto!important}
   .motion-enhanced .hero h1 .name-outline { text-shadow: none; }
   .motion-enhanced .btn.solid { box-shadow: none; }
 }
+
+
+/* Eventide-inspired motion language: a quiet orbital hero and directional navigation. */
+.nav {
+  transition: transform .42s cubic-bezier(.22,1,.36,1), background .25s ease, border-color .25s ease;
+  will-change: transform;
+}
+.nav.nav-hidden { transform: translate3d(0,-110%,0); }
+.nav:focus-within { transform: translate3d(0,0,0); }
+.hero { isolation: isolate; overflow: clip; }
+.hero-orbit {
+  --hero-progress: 0;
+  position: absolute;
+  z-index: 0;
+  width: clamp(300px, 48vw, 680px);
+  aspect-ratio: 1;
+  right: clamp(-150px, 2vw, 90px);
+  top: 48%;
+  transform: translate3d(0, calc(var(--hero-progress) * 100px), 0)
+    scale(calc(1 - var(--hero-progress) * .28))
+    rotate(calc(var(--hero-progress) * -26deg));
+  opacity: calc(.42 * (1 - var(--hero-progress)));
+  pointer-events: none;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 23%, rgba(200,245,66,.055) 23.3% 23.7%, transparent 24% 39%, rgba(157,126,220,.12) 39.3% 39.7%, transparent 40%),
+    radial-gradient(ellipse at 48% 48%, rgba(200,245,66,.15), rgba(200,245,66,.045) 28%, rgba(157,126,220,.09) 48%, transparent 70%);
+  filter: saturate(.82);
+  will-change: transform, opacity;
+}
+.orbit-ring {
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgba(200,245,66,.22);
+  border-radius: 50%;
+  transform: rotateX(66deg) rotate(-24deg);
+  box-shadow: 0 0 32px rgba(200,245,66,.045), inset 0 0 24px rgba(200,245,66,.035);
+}
+.orbit-ring-one { animation: orbit-drift 24s linear infinite; }
+.orbit-ring-two {
+  inset: 23%;
+  border-color: rgba(157,126,220,.28);
+  transform: rotateX(68deg) rotate(42deg);
+  animation: orbit-drift-reverse 31s linear infinite;
+}
+.orbit-core {
+  position: absolute;
+  width: 19%;
+  aspect-ratio: 1;
+  left: 40.5%;
+  top: 40.5%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, rgba(255,255,255,.18), rgba(200,245,66,.13) 24%, rgba(157,126,220,.11) 48%, transparent 72%);
+  filter: blur(5px);
+  box-shadow: 0 0 65px rgba(200,245,66,.12), 0 0 110px rgba(157,126,220,.09);
+}
+@keyframes orbit-drift { to { rotate: 360deg; } }
+@keyframes orbit-drift-reverse { to { rotate: -360deg; } }
+.hero-inner, .scroll-hint { position: relative; z-index: 1; }
+@media (max-width: 700px) {
+  .hero-orbit {
+    width: 78vw;
+    right: -34vw;
+    top: 54%;
+    opacity: calc(.22 * (1 - var(--hero-progress)));
+  }
+  .nav.nav-hidden { transform: translate3d(0,-110%,0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav { transition: none; }
+  .nav.nav-hidden { transform: none; }
+  .hero-orbit { transform: none; opacity: .16; }
+  .orbit-ring-one, .orbit-ring-two { animation: none; }
+}
