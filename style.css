@@ -147,15 +147,6 @@ footer{max-width:1280px;margin:0 auto;border-top:1px solid var(--line);padding:2
 
 
 
-/* @_kira.gfx gallery: compact image tiles matching the adjacent Instagram grid */
-.kira-design-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;height:330px;overflow:hidden;border-radius:12px;margin:14px 0 18px;}
-.kira-design-grid a{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;overflow:hidden;border-radius:9px;background:var(--bg2);border:1px solid var(--line);}
-.kira-design-grid img{display:block;width:100%;height:100%;object-fit:contain;transition:filter .2s;}
-.kira-design-grid a:hover img{filter:brightness(.86);}
-@media(max-width:640px){.kira-design-grid{grid-template-columns:repeat(2,minmax(0,1fr));height:330px;gap:8px}}
-
-
-
 /* Kira GFX gallery: portrait thumbnails, no stretched card height */
 .creative-card{align-self:start;}
 .kira-design-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin:14px 0 18px;}
