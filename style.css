@@ -147,11 +147,18 @@ footer{max-width:1280px;margin:0 auto;border-top:1px solid var(--line);padding:2
 
 
 
-/* Kira GFX gallery: portrait thumbnails, no stretched card height */
-.creative-card{align-self:start;}
-.kira-design-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin:14px 0 18px;}
-.kira-design-grid a{display:block;min-width:0;overflow:hidden;border-radius:12px;background:var(--bg2);}
-.kira-design-grid img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;}
-@media(max-width:640px){
-  .kira-design-grid{grid-template-columns:1fr 1fr;gap:10px;}
-}
+
+/* @_kira.gfx responsive poster slideshow */
+.kira-slideshow{position:relative;width:100%;margin:14px 0 18px;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--bg2);isolation:isolate;}
+.kira-slides{position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;}
+.kira-slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility .35s ease;}
+.kira-slide.is-active{opacity:1;visibility:visible;pointer-events:auto;}
+.kira-slide img{display:block;width:100%;height:100%;object-fit:contain;}
+.kira-slide-caption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 24px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font:10px var(--mono);letter-spacing:.12em;}
+.kira-slide-arrow{position:absolute;top:50%;z-index:2;transform:translateY(-50%);width:34px;height:34px;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:rgba(8,8,12,.68);color:#fff;font-size:25px;line-height:1;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px);}
+.kira-prev{left:10px}.kira-next{right:10px}
+.kira-slide-dots{position:absolute;z-index:2;bottom:9px;right:12px;display:flex;gap:6px;}
+.kira-slide-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.5);cursor:pointer;}
+.kira-slide-dots button.is-active{width:19px;border-radius:8px;background:var(--lime);}
+.kira-slide-arrow:focus-visible,.kira-slide-dots button:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.kira-slide{transition:none}}
