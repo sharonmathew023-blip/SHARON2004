@@ -144,3 +144,12 @@ footer{max-width:1280px;margin:0 auto;border-top:1px solid var(--line);padding:2
 .dialog-preview img{display:block;width:100%;max-height:55vh;object-fit:contain}
 #project-dialog-description{margin:18px 0;color:var(--dim);line-height:1.7}
 
+
+/* Grouped poster gallery: preserve each source image's full aspect ratio. */
+.poster-gallery-card{grid-column:1/-1;max-width:100%;}
+.poster-gallery-card .poster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:4px;}
+.poster-grid a{display:flex;min-width:0;flex-direction:column;gap:10px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);overflow:hidden;}
+.poster-grid img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;border-radius:8px;background:var(--bg);}
+.poster-grid a span{color:var(--lime);font:10px var(--mono);letter-spacing:.12em;}
+.poster-grid a:hover{border-color:var(--lime);}
+@media(max-width:640px){.poster-gallery-card{grid-column:1/-1}.poster-gallery-card .poster-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.poster-grid a{padding:6px;gap:7px}.poster-grid a span{font-size:8px;letter-spacing:.06em}}
