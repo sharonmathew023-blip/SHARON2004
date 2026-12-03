@@ -2,7 +2,7 @@
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
-  const lowPower = (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
+  const lowPower = (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
     (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
 
   if (!window.gsap || !window.ScrollTrigger) return;
