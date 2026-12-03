@@ -1,0 +1,203 @@
+/* Portfolio motion system: progressive enhancement, with reduced-motion support. */
+(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
+  const lowPower = (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
+    (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+
+  if (!window.gsap || !window.ScrollTrigger) return;
+
+  const { gsap, ScrollTrigger } = window;
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.defaults({ ease: 'power3.out' });
+
+  let lenis = null;
+  let tickerCallback = null;
+  const splitInstances = [];
+  const cleanups = [];
+
+  const listen = (target, event, handler, options) => {
+    target.addEventListener(event, handler, options);
+    cleanups.push(() => target.removeEventListener(event, handler, options));
+  };
+
+  if (!reduceMotion && window.Lenis) {
+    lenis = new Lenis({
+      smoothWheel: true,
+      syncTouch: false,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1,
+      anchors: { offset: -84 }
+    });
+    lenis.on('scroll', ScrollTrigger.update);
+    tickerCallback = time => lenis.raf(time * 1000);
+    gsap.ticker.add(tickerCallback);
+    gsap.ticker.lagSmoothing(0);
+
+    const scrollToHash = () => {
+      if (!location.hash) return;
+      const target = document.querySelector(location.hash);
+      if (target) lenis.scrollTo(target, { offset: -84, duration: 1.05 });
+    };
+    listen(window, 'hashchange', scrollToHash);
+    listen(window, 'pageshow', () => ScrollTrigger.refresh());
+    if (location.hash) requestAnimationFrame(scrollToHash);
+  }
+
+  if (reduceMotion) {
+    document.documentElement.classList.add('motion-reduced');
+    return;
+  }
+
+  document.documentElement.classList.add('motion-enhanced');
+
+  // Hero name: restrained character rise, preserving the existing type styling.
+  const heroLines = [...document.querySelectorAll('.hero h1 .name-row')];
+  if (window.SplitType && heroLines.length) {
+    heroLines.forEach(line => {
+      const split = new SplitType(line, { types: 'chars', tagName: 'span' });
+      splitInstances.push(split);
+      gsap.set(split.chars, { yPercent: 115, autoAlpha: 0 });
+    });
+    const heroChars = heroLines.flatMap(line => [...line.querySelectorAll('.char')]);
+    gsap.to(heroChars, {
+      yPercent: 0,
+      autoAlpha: 1,
+      duration: 0.9,
+      stagger: { each: 0.025, from: 'start' },
+      delay: 0.12,
+      clearProps: 'transform,opacity,visibility'
+    });
+  } else {
+    gsap.from('.hero h1 .name-row', {
+      yPercent: 45,
+      autoAlpha: 0,
+      duration: 1,
+      stagger: 0.12,
+      delay: 0.12
+    });
+  }
+
+  gsap.from(['.hero .hello', '.hero .hero-sub', '.hero .hero-cta'], {
+    y: 22,
+    autoAlpha: 0,
+    duration: 0.75,
+    stagger: 0.12,
+    delay: 0.28,
+    clearProps: 'transform,opacity,visibility'
+  });
+
+  // Section titles reveal by word; body text remains untouched.
+  document.querySelectorAll('.section > h2').forEach(heading => {
+    if (window.SplitType) {
+      const split = new SplitType(heading, { types: 'words', tagName: 'span' });
+      splitInstances.push(split);
+      gsap.from(split.words, {
+        yPercent: 65,
+        autoAlpha: 0,
+        duration: 0.72,
+        stagger: 0.065,
+        scrollTrigger: { trigger: heading, start: 'top 86%', once: true },
+        clearProps: 'transform,opacity,visibility'
+      });
+    } else {
+      gsap.from(heading, {
+        y: 24,
+        autoAlpha: 0,
+        duration: 0.8,
+        scrollTrigger: { trigger: heading, start: 'top 86%', once: true }
+      });
+    }
+  });
+
+  document.querySelectorAll('.about-txt p, .section-lead, .side-card, .skill-col, .education-list article, .creative-card, .contact-panel, .film-panel').forEach((element, index) => {
+    gsap.from(element, {
+      y: 26,
+      autoAlpha: 0,
+      duration: 0.78,
+      delay: (index % 3) * 0.045,
+      scrollTrigger: { trigger: element, start: 'top 91%', once: true },
+      clearProps: 'transform,opacity,visibility'
+    });
+  });
+
+  // Project cards and artwork reveal without changing their source or dimensions.
+  document.querySelectorAll('.work-card').forEach((card, index) => {
+    gsap.from(card, {
+      y: 32,
+      autoAlpha: 0,
+      duration: 0.85,
+      delay: index * 0.12,
+      scrollTrigger: { trigger: card, start: 'top 88%', once: true },
+      clearProps: 'transform,opacity,visibility'
+    });
+
+    const image = card.querySelector('.work-image img');
+    if (image) {
+      gsap.fromTo(image,
+        { clipPath: 'inset(0 0 100% 0 round 13px)', scale: 1.06 },
+        {
+          clipPath: 'inset(0 0 0% 0 round 13px)',
+          scale: 1,
+          duration: 1.1,
+          ease: 'power2.inOut',
+          scrollTrigger: { trigger: card, start: 'top 88%', once: true },
+          clearProps: 'clipPath,transform'
+        }
+      );
+      const onEnter = () => gsap.to(image, { scale: 1.045, duration: 0.45, overwrite: 'auto' });
+      const onLeave = () => gsap.to(image, { scale: 1, duration: 0.55, overwrite: 'auto' });
+      listen(card, 'mouseenter', onEnter);
+      listen(card, 'mouseleave', onLeave);
+    }
+  });
+
+  // Subtle depth on selected existing elements, not on the page layout.
+  if (!coarsePointer && !lowPower) {
+    const heroInner = document.querySelector('.hero-inner');
+    if (heroInner) {
+      gsap.to(heroInner, {
+        y: -34,
+        ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.7 }
+      });
+    }
+    document.querySelectorAll('.about-side .side-card').forEach((card, index) => {
+      gsap.to(card, {
+        y: index % 2 ? -9 : 7,
+        ease: 'none',
+        scrollTrigger: { trigger: '.about-grid', start: 'top bottom', end: 'bottom top', scrub: 1 }
+      });
+    });
+  }
+
+  // Magnetic movement only on fine-pointer desktop devices.
+  if (!coarsePointer && !lowPower) {
+    document.querySelectorAll('.hero-cta .btn, .contact-row .btn').forEach(button => {
+      const xTo = gsap.quickTo(button, 'x', { duration: 0.35, ease: 'power3.out' });
+      const yTo = gsap.quickTo(button, 'y', { duration: 0.35, ease: 'power3.out' });
+      const move = event => {
+        const rect = button.getBoundingClientRect();
+        xTo((event.clientX - rect.left - rect.width / 2) * 0.12);
+        yTo((event.clientY - rect.top - rect.height / 2) * 0.12);
+      };
+      const reset = () => { xTo(0); yTo(0); };
+      listen(button, 'pointermove', move);
+      listen(button, 'pointerleave', reset);
+      listen(button, 'blur', reset);
+    });
+  }
+
+  const refresh = () => ScrollTrigger.refresh();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+  listen(window, 'load', refresh, { once: true });
+
+  // Dispose observers, listeners, Lenis and SplitType wrappers on page exit.
+  listen(window, 'pagehide', () => {
+    cleanups.forEach(cleanup => cleanup());
+    if (tickerCallback) gsap.ticker.remove(tickerCallback);
+    if (lenis) lenis.destroy();
+    splitInstances.forEach(instance => instance.revert());
+    ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+  }, { once: true });
+})();
