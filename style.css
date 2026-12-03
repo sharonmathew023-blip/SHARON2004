@@ -163,25 +163,42 @@ footer{max-width:1280px;margin:0 auto;border-top:1px solid var(--line);padding:2
 .kira-slide-arrow:focus-visible,.kira-slide-dots button:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.kira-slide{transition:none}}
 
-/* Restrained icon glow: use each icon's own colour */
+/* Soft brand-coloured glow around social icons */
 .theme-toggle svg,
 .work-open svg,
 .dialog-close,
 .kira-slide-arrow {
   filter: drop-shadow(0 0 2px currentColor);
 }
-.social-icon img {
-  filter: none;
+.social-card[href*="instagram"] .social-icon img {
+  filter: drop-shadow(0 0 5px rgba(228, 64, 95, .65)) drop-shadow(0 0 11px rgba(228, 64, 95, .3));
 }
-.social-icon svg {
-  filter: drop-shadow(0 0 2px #0a66c2);
+.social-card[href*="youtube"] .social-icon img {
+  filter: drop-shadow(0 0 5px rgba(255, 0, 51, .65)) drop-shadow(0 0 11px rgba(255, 0, 51, .3));
+}
+.social-card[href*="github"] .social-icon img {
+  filter: drop-shadow(0 0 4px rgba(242, 240, 234, .45)) drop-shadow(0 0 9px rgba(242, 240, 234, .2));
+}
+.social-card[href*="snapchat"] .social-icon img {
+  filter: drop-shadow(0 0 5px rgba(255, 252, 0, .6)) drop-shadow(0 0 10px rgba(255, 252, 0, .25));
+}
+.social-card[href*="behance"] .social-icon img {
+  filter: drop-shadow(0 0 5px rgba(23, 105, 255, .65)) drop-shadow(0 0 11px rgba(23, 105, 255, .3));
+}
+.social-card[href*="linkedin"] .social-icon svg {
+  filter: drop-shadow(0 0 5px rgba(10, 102, 194, .65)) drop-shadow(0 0 11px rgba(10, 102, 194, .3));
+}
+.social-card[href*="t.me"] .social-icon img {
+  filter: drop-shadow(0 0 5px rgba(38, 165, 228, .65)) drop-shadow(0 0 11px rgba(38, 165, 228, .3));
+}
+.spotify-card .social-icon img {
+  filter: drop-shadow(0 0 5px rgba(30, 215, 96, .65)) drop-shadow(0 0 11px rgba(30, 215, 96, .3));
 }
 .lbtn .li {
   box-shadow: none;
   text-shadow: none;
 }
 .theme-toggle:hover svg,
-.work-open:hover svg,
-.social-card:hover .social-icon svg {
+.work-open:hover svg {
   filter: drop-shadow(0 0 3px currentColor);
 }
