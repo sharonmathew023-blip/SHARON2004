@@ -202,3 +202,17 @@ footer{max-width:1280px;margin:0 auto;border-top:1px solid var(--line);padding:2
 .work-open:hover svg {
   filter: drop-shadow(0 0 2px currentColor);
 }
+
+
+/* Motion-system support. No styles hide content unless the motion script is active. */
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto!important}
+.motion-enhanced .section>h2 .word{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.motion-enhanced .hero h1 .char{display:inline-block;will-change:transform,opacity}
+.motion-enhanced .work-image img{will-change:clip-path,transform;transition:none}
+.motion-enhanced .hero-inner,.motion-enhanced .about-side .side-card{will-change:transform}
+@media(prefers-reduced-motion:reduce){
+  html.lenis{scroll-behavior:auto!important}
+  .motion-enhanced .hero h1 .char{will-change:auto}
+  .motion-enhanced .work-image img{will-change:auto;transition:transform .5s}
+}
