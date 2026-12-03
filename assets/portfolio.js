@@ -42,3 +42,51 @@ document.querySelectorAll('[data-slideshow]').forEach(slideshow=>{
  show(0);
  start();
 });
+
+
+/* Eventide-inspired navigation direction and scroll-reactive hero orbit.
+   Kept independent from GSAP so the effect still works if an animation CDN fails. */
+(() => {
+  const nav = document.querySelector('.nav');
+  const hero = document.querySelector('.hero');
+  const orbit = document.querySelector('.hero-orbit');
+  if (!nav || !hero) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lastY = window.scrollY;
+  let queued = false;
+  let currentY = lastY;
+
+  const update = () => {
+    queued = false;
+    const y = currentY;
+    const delta = y - lastY;
+
+    if (!reduceMotion && y > 150 && delta > 5 && !nav.contains(document.activeElement)) {
+      nav.classList.add('nav-hidden');
+    } else if (delta < -4 || y <= 90 || nav.contains(document.activeElement)) {
+      nav.classList.remove('nav-hidden');
+    }
+
+    if (orbit && !reduceMotion) {
+      const range = Math.max(1, hero.offsetHeight);
+      const progress = Math.max(0, Math.min(1, y / range));
+      orbit.style.setProperty('--hero-progress', progress.toFixed(3));
+    }
+
+    lastY = y;
+  };
+
+  const onScroll = () => {
+    currentY = window.scrollY;
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(update);
+    }
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  nav.addEventListener('focusin', () => nav.classList.remove('nav-hidden'));
+  window.addEventListener('pagehide', () => window.removeEventListener('scroll', onScroll), { once: true });
+  update();
+})();
