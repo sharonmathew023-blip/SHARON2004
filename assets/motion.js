@@ -1,6 +1,22 @@
 /* Portfolio motion system: progressive enhancement, with reduced-motion support. */
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Make the hero's "SCROLL TO EXPLORE" control reliable with Lenis or native scrolling.
+  const scrollHint = document.querySelector('.scroll-hint[href^="#"]');
+  if (scrollHint) {
+    scrollHint.addEventListener('click', event => {
+      const target = document.querySelector(scrollHint.getAttribute('href'));
+      if (!target) return;
+      event.preventDefault();
+      history.replaceState(null, '', scrollHint.getAttribute('href'));
+      if (window.__portfolioLenis) {
+        window.__portfolioLenis.scrollTo(target, { offset: -84, duration: 1.05 });
+      } else {
+        target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      }
+    });
+  }
   const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
   const lowPower = (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
     (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
@@ -29,7 +45,7 @@
       touchMultiplier: 1,
       anchors: { offset: -84 }
     });
-    lenis.on('scroll', ScrollTrigger.update);
+    window.__portfolioLenis = lenis;\n    lenis.on('scroll', ScrollTrigger.update);
     tickerCallback = time => lenis.raf(time * 1000);
     gsap.ticker.add(tickerCallback);
     gsap.ticker.lagSmoothing(0);
@@ -307,7 +323,7 @@
   listen(window, 'pagehide', () => {
     cleanups.forEach(cleanup => cleanup());
     if (tickerCallback) gsap.ticker.remove(tickerCallback);
-    if (lenis) lenis.destroy();
+    if (lenis) lenis.destroy();\n    if (window.__portfolioLenis === lenis) delete window.__portfolioLenis;
     splitInstances.forEach(instance => instance.revert());
     ScrollTrigger.getAll().forEach(trigger => trigger.kill());
   }, { once: true });
