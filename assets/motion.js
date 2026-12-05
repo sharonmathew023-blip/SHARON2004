@@ -2,21 +2,6 @@
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Make the hero's "SCROLL TO EXPLORE" control reliable with Lenis or native scrolling.
-  const scrollHint = document.querySelector('.scroll-hint[href^="#"]');
-  if (scrollHint) {
-    scrollHint.addEventListener('click', event => {
-      const target = document.querySelector(scrollHint.getAttribute('href'));
-      if (!target) return;
-      event.preventDefault();
-      history.replaceState(null, '', scrollHint.getAttribute('href'));
-      if (window.__portfolioLenis) {
-        window.__portfolioLenis.scrollTo(target, { offset: -84, duration: 1.05 });
-      } else {
-        target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-      }
-    });
-  }
   const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
   const lowPower = (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
     (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
