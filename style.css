@@ -413,80 +413,58 @@ html.lenis{scroll-behavior:auto!important}
 }
 
 
-/* Real liquid-glass surfaces: SVG turbulence distorts the backdrop, not the card content. */
-.liquid-glass-defs{position:absolute;pointer-events:none}
-.nav,
-.side-card,
-.work-card,
-.creative-card,
-.skill-col,
-.film-panel,
-.lbtn,
-.contact-panel,
-.chip,
-.theme-toggle,
-.btn.ghost,
-.kira-slide-arrow,
-.project-dialog,
-.dialog-close{
+
+
+/* Liquid-glass refraction lens across the complete visible page. */
+.liquid-glass-defs{position:fixed;left:-2px;top:-2px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:40;
+  pointer-events:none;
+  background:rgba(255,255,255,.012);
   -webkit-backdrop-filter:blur(2px);
   backdrop-filter:blur(2px);
 }
 @supports (backdrop-filter:url("#liquid-glass")){
-  .nav,
-  .side-card,
-  .work-card,
-  .creative-card,
-  .skill-col,
-  .film-panel,
-  .lbtn,
-  .contact-panel,
-  .chip,
-  .theme-toggle,
-  .btn.ghost,
-  .kira-slide-arrow,
-  .project-dialog,
-  .dialog-close{
+  body::after{
     -webkit-backdrop-filter:url("#liquid-glass") blur(2px);
     backdrop-filter:url("#liquid-glass") blur(2px);
   }
 }
-.nav{
-  background:color-mix(in srgb,var(--bg) 72%,transparent);
-  border-bottom-color:color-mix(in srgb,var(--line) 70%,transparent);
+/* Every interactive surface uses the same refraction instead of isolated frosted cards. */
+.nav,.side-card,.work-card,.creative-card,.skill-col,.film-panel,.lbtn,
+.contact-panel,.chip,.theme-toggle,.btn.ghost,.kira-slide-arrow,
+.project-dialog,.dialog-close,.work-open,.playlist-links a,.kira-slideshow{
+  -webkit-backdrop-filter:blur(2px);
+  backdrop-filter:blur(2px);
 }
-.side-card,
-.work-card,
-.creative-card,
-.skill-col,
-.film-panel,
-.lbtn,
-.chip,
-.theme-toggle,
-.project-dialog,
-.dialog-close{
+@supports (backdrop-filter:url("#liquid-glass")){
+  .nav,.side-card,.work-card,.creative-card,.skill-col,.film-panel,.lbtn,
+  .contact-panel,.chip,.theme-toggle,.btn.ghost,.kira-slide-arrow,
+  .project-dialog,.dialog-close,.work-open,.playlist-links a,.kira-slideshow{
+    -webkit-backdrop-filter:url("#liquid-glass") blur(2px);
+    backdrop-filter:url("#liquid-glass") blur(2px);
+  }
+}
+.nav{background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.side-card,.work-card,.creative-card,.skill-col,.film-panel,.lbtn,.chip,
+.theme-toggle,.project-dialog,.dialog-close,.work-open,.playlist-links a,.kira-slideshow{
   background:color-mix(in srgb,var(--card) 68%,transparent);
   border-color:color-mix(in srgb,var(--line) 76%,transparent);
 }
-.contact-panel{
-  background:linear-gradient(135deg,
-    color-mix(in srgb,var(--card) 72%,transparent),
-    color-mix(in srgb,var(--bg2) 62%,transparent));
-  border-color:color-mix(in srgb,var(--lime) 38%,transparent);
-}
-.btn.ghost{
-  background:color-mix(in srgb,var(--card) 34%,transparent);
-}
-.kira-slide-arrow{
-  background:rgba(8,8,12,.42);
-}
+.contact-panel{background:linear-gradient(135deg,color-mix(in srgb,var(--card) 72%,transparent),color-mix(in srgb,var(--bg2) 62%,transparent));border-color:color-mix(in srgb,var(--lime) 38%,transparent)}
+.btn.ghost{background:color-mix(in srgb,var(--card) 34%,transparent)}
+.kira-slide-arrow{background:rgba(8,8,12,.42)}
+/* Keep controls crisp and clickable above the page-wide refraction lens. */
+.nav,.loader,.skip-link,.project-dialog{z-index:100}
 @media(prefers-reduced-transparency:reduce){
+  body::after{display:none}
   .nav,.side-card,.work-card,.creative-card,.skill-col,.film-panel,.lbtn,
   .contact-panel,.chip,.theme-toggle,.btn.ghost,.kira-slide-arrow,
-  .project-dialog,.dialog-close{
-    -webkit-backdrop-filter:none;
-    backdrop-filter:none;
-    background:var(--card);
+  .project-dialog,.dialog-close,.work-open,.playlist-links a,.kira-slideshow{
+    -webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card)
   }
   .nav{background:var(--bg)}
   .contact-panel{background:var(--card)}
