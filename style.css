@@ -411,3 +411,83 @@ html.lenis{scroll-behavior:auto!important}
   .hero-orbit { transform: none; opacity: .16; }
   .orbit-ring-one, .orbit-ring-two { animation: none; }
 }
+
+
+/* Real liquid-glass surfaces: SVG turbulence distorts the backdrop, not the card content. */
+.liquid-glass-defs{position:absolute;pointer-events:none}
+.nav,
+.side-card,
+.work-card,
+.creative-card,
+.skill-col,
+.film-panel,
+.lbtn,
+.contact-panel,
+.chip,
+.theme-toggle,
+.btn.ghost,
+.kira-slide-arrow,
+.project-dialog,
+.dialog-close{
+  -webkit-backdrop-filter:blur(2px);
+  backdrop-filter:blur(2px);
+}
+@supports (backdrop-filter:url("#liquid-glass")){
+  .nav,
+  .side-card,
+  .work-card,
+  .creative-card,
+  .skill-col,
+  .film-panel,
+  .lbtn,
+  .contact-panel,
+  .chip,
+  .theme-toggle,
+  .btn.ghost,
+  .kira-slide-arrow,
+  .project-dialog,
+  .dialog-close{
+    -webkit-backdrop-filter:url("#liquid-glass") blur(2px);
+    backdrop-filter:url("#liquid-glass") blur(2px);
+  }
+}
+.nav{
+  background:color-mix(in srgb,var(--bg) 72%,transparent);
+  border-bottom-color:color-mix(in srgb,var(--line) 70%,transparent);
+}
+.side-card,
+.work-card,
+.creative-card,
+.skill-col,
+.film-panel,
+.lbtn,
+.chip,
+.theme-toggle,
+.project-dialog,
+.dialog-close{
+  background:color-mix(in srgb,var(--card) 68%,transparent);
+  border-color:color-mix(in srgb,var(--line) 76%,transparent);
+}
+.contact-panel{
+  background:linear-gradient(135deg,
+    color-mix(in srgb,var(--card) 72%,transparent),
+    color-mix(in srgb,var(--bg2) 62%,transparent));
+  border-color:color-mix(in srgb,var(--lime) 38%,transparent);
+}
+.btn.ghost{
+  background:color-mix(in srgb,var(--card) 34%,transparent);
+}
+.kira-slide-arrow{
+  background:rgba(8,8,12,.42);
+}
+@media(prefers-reduced-transparency:reduce){
+  .nav,.side-card,.work-card,.creative-card,.skill-col,.film-panel,.lbtn,
+  .contact-panel,.chip,.theme-toggle,.btn.ghost,.kira-slide-arrow,
+  .project-dialog,.dialog-close{
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+    background:var(--card);
+  }
+  .nav{background:var(--bg)}
+  .contact-panel{background:var(--card)}
+}
