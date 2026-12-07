@@ -1,0 +1,58 @@
+/* ==========================================================================
+   BYSHARON — LIGHT-THEME LEGIBILITY LAYER
+   Loaded after skin.css. Only touches colours that fall below AA contrast on
+   the cream and white surfaces: the accent green, the extruded headline
+   depth, lime button labels and the lanyard card. Dark mode is untouched.
+   ========================================================================== */
+
+html[data-theme="light"]{
+  --lime:#567400;
+}
+
+/* Hero: deep-green fill with darker extrusion instead of neon-on-cream */
+html[data-theme="light"] .name-fill{
+  text-shadow:
+    0 1px 0 #4a6108,0 2px 0 #435806,0 3px 0 #3c4f06,0 5px 0 #344505,
+    0 7px 0 #2b3a04,0 10px 0 #222e03,0 16px 28px rgba(21,21,27,.22),
+    0 0 70px color-mix(in srgb,var(--lime) 16%,transparent);
+}
+/* Outline word: drop the violet offsets that tint the transparent fill */
+html[data-theme="light"] .name-outline{
+  text-shadow:0 12px 28px rgba(21,21,27,.14);
+}
+html[data-theme="light"] .section h2 em,
+html[data-theme="light"] .film-panel h2 em,
+html[data-theme="light"] .contact-panel h3 em{
+  text-shadow:0 1px 0 #4a6108,0 3px 0 #3c4f06,0 6px 0 #2f3f05,0 12px 26px rgba(21,21,27,.24);
+}
+
+/* Lime surfaces now carry white labels */
+html[data-theme="light"] .btn.solid,
+html[data-theme="light"] .btn.ghost:hover,
+html[data-theme="light"] .playlist-links a:hover{color:#fff}
+
+/* Lanyard: light card stock with dark ink instead of the dark-mode slab */
+html[data-theme="light"] .lanyard-card{
+  background:
+    radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--lime) 12%,transparent),transparent 70%),
+    linear-gradient(158deg,#fff,#f3f2e9 60%,#eff3e3);
+  border-color:color-mix(in srgb,var(--lime) 34%,var(--line));
+  box-shadow:0 30px 56px -28px rgba(21,21,27,.30),0 0 0 1px rgba(255,255,255,.7) inset,0 0 46px color-mix(in srgb,var(--lime) 10%,transparent);
+}
+html[data-theme="light"] .lanyard-card:hover{
+  box-shadow:0 34px 64px -26px rgba(21,21,27,.34),0 0 60px color-mix(in srgb,var(--lime) 14%,transparent);
+}
+html[data-theme="light"] .lanyard-card::after{
+  background:radial-gradient(220px circle at var(--shine-x,50%) var(--shine-y,0%),rgba(21,21,27,.05),transparent 70%);
+}
+html[data-theme="light"] .lanyard-sheen{
+  background:linear-gradient(112deg,transparent 38%,rgba(86,116,0,.14) 47%,rgba(255,255,255,.55) 51%,transparent 60%);
+}
+html[data-theme="light"] .lanyard-cord{
+  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--ink) 35%,var(--line)) 40%,color-mix(in srgb,var(--ink) 55%,var(--line)));
+  box-shadow:0 0 10px rgba(21,21,27,.12);
+}
+html[data-theme="light"] .lanyard-hole{
+  background:#e5e3d7;
+  box-shadow:inset 0 1px 2px rgba(21,21,27,.30),0 1px 0 #fff;
+}
