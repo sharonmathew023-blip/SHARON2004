@@ -21,6 +21,10 @@ The portfolio introduces Sharon Mathew and showcases selected creative work, web
 - HTML
 - CSS
 - Vanilla JavaScript
+- Lenis smooth scrolling
+- GSAP + ScrollTrigger + SplitType motion
+- Vanta.js NET field in the hero (three.js, loaded on demand)
+- React Bits-style effects written in plain JavaScript: RotatingText, ClickSpark, Magnet
 - Google Fonts
 - SnapWidget for embedded social content
 
@@ -39,6 +43,12 @@ Open http://localhost:8000.
 - `index.html`: page structure and content.
 - `style.css`: layout, responsive rules, and visual styles.
 - `assets/`: images, icons, and supporting assets.
+- `assets/motion.js`: smooth scrolling and scroll-triggered motion.
+- `assets/react-bits.js`: RotatingText, ClickSpark and Magnet effects.
+- `assets/vanta.js`: the hero background field, loaded only when it can be seen.
+
+All motion is skipped when the visitor asks for reduced motion. The Vanta field
+loads only on wide, dark-theme screens, so small screens keep a light page.
 
 ## Deployment
 
